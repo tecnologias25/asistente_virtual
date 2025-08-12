@@ -1,0 +1,203 @@
+/* panel_admin.css */
+
+body {
+    background: url('../img/imagen.webp') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    line-height: 1.6;
+    color: #2c3e50;
+}
+
+header {
+    background-color: rgba(44, 62, 80, 0.8); /* azul oscuro con transparencia */
+    color: white;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+main {
+    padding: 40px;
+    text-align: center;
+}
+
+/* Tarjeta principal */
+.panel-card {
+    display: inline-block;
+    background: white;
+    border-radius: 12px;
+    padding: 30px 40px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    margin-bottom: 30px;
+    transition: transform 0.3s ease;
+}
+
+.panel-card:hover {
+    transform: translateY(-5px);
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #27ae60;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+/* Botones generales */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    margin: 5px;
+    box-shadow: 0 4px 10px rgba(231, 76, 60, 0.2);
+}
+
+.btn:hover {
+    background-color: #c0392b;
+    transform: scale(1.05);
+}
+
+/* Estilo formulario de subida */
+.subir-documento-container {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    max-width: 600px;
+    margin: 30px auto;
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+.subir-documento-container:hover {
+    transform: translateY(-3px);
+}
+
+.subir-documento-container h3 {
+    text-align: center;
+    color: #27ae60;
+    margin-bottom: 25px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.subir-documento-container input[type="text"],
+.subir-documento-container textarea,
+.subir-documento-container input[type="url"] {
+    width: calc(100% - 20px);
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: #fdfdfd;
+    transition: border-color 0.3s;
+}
+
+.subir-documento-container input:focus,
+.subir-documento-container textarea:focus {
+    border-color: #27ae60;
+    outline: none;
+}
+
+.subir-documento-container label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+    font-size: 15px;
+}
+
+.subir-documento-container button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 4px 10px rgba(39, 174, 96, 0.2);
+}
+
+.subir-documento-container button[type="submit"]:hover {
+    background-color: #229954;
+}
+
+/* --- Tabla de documentos --- */
+.documentos-listado-container {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    max-width: 90%;
+    margin: 30px auto;
+    text-align: left;
+    overflow-x: auto;
+}
+
+.documentos-listado-container h3 {
+    text-align: center;
+    color: #27ae60;
+    margin-bottom: 25px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.documentos-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 15px;
+}
+
+.documentos-table th,
+.documentos-table td {
+    border: 1px solid #eee;
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+    transition: background-color 0.2s;
+}
+
+.documentos-table th {
+    background-color: #f8f8f8;
+    font-weight: bold;
+    color: #333;
+}
+
+.documentos-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.documentos-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Mejor visualización para scroll horizontal en pantallas pequeñas */
+@media (max-width: 768px) {
+    .panel-card,
+    .subir-documento-container,
+    .documentos-listado-container {
+        padding: 20px;
+        margin: 20px auto;
+    }
+
+    .btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}

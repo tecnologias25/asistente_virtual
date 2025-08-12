@@ -1,0 +1,275 @@
+/* Estilo moderno para la barra lateral */
+.chat-sidebar {
+  background-color: #1e1e2f;
+  color: #ffffff;
+  border-right: 1px solid #2d2d44;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+  overflow-y: auto;
+  transition: width 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+/* Contenedor de botones en la parte superior */
+.sidebar-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+/* Botones como "Volver al panel" y "Nuevo Chat" */
+.chat-sidebar button {
+  background-color: #4caf50;
+  color: white;
+  font-weight: bold;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  width: 90%;
+  text-align: center;
+}
+
+.chat-sidebar button:hover {
+  background-color: #45a049;
+}
+
+/* Botón de abrir/cerrar sidebar */
+.toggle-sidebar-btn {
+  font-size: 1.8rem;
+  background-color: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  margin: 0.5rem;
+  align-self: flex-end;
+}
+
+.toggle-sidebar-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Sección de historial */
+.chat-historial h4 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  margin-top: 1.5rem;
+  color: #a2a2b5;
+  border-bottom: 1px solid #444;
+  padding-bottom: 0.3rem;
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
+
+/* Estilo de cada chat guardado */
+.chat-item {
+  
+  border-left: 4px solid transparent;
+  transition: all 0.3s ease;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-item:hover {
+  background-color: #4caf50;
+  color: white;
+  border-left: 4px solid #ffffff;
+}
+
+/* Acciones (editar / eliminar) */
+.chat-item-actions {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.chat-item button {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+  transition: color 0.3s ease, transform 0.2s;
+}
+
+.chat-item button:hover {
+  color: white;
+  transform: scale(1.1);
+}
+
+.chat-item .delete-btn:hover {
+  color: #f44336; /* Rojo */
+}
+
+.chat-item .edit-btn:hover {
+  color: #4caf50; /* Verde */
+}
+
+/* Cabecera del chat */
+.chat-header {
+  background-color: #1e1e2f;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  padding: 1rem;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Área principal del chat */
+.chat-main {
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  margin: 0.5rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  padding: 1rem;
+}
+
+/* Mensajes */
+.chat {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.chat.user span,
+.chat.response span {
+  background-color: #e0e0e0;
+  padding: 0.6rem 1rem;
+  border-radius: 20px;
+  max-width: 75%;
+  display: inline-block;
+  word-wrap: break-word;
+}
+
+.chat.response span {
+  background-color: #d1ffd6;
+}
+
+/* Avatares redondos suaves */
+.chat .chat-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 4px rgba(0,0,0,0.3);
+}
+
+/* Entrada de texto moderna */
+#user-input {
+  width: 100%;
+  border-radius: 20px;
+  padding: 0.75rem 1rem;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: border 0.3s ease;
+  font-size: 1rem;
+}
+
+#user-input:focus {
+  border-color: #4caf50;
+}
+
+/* Botón de enviar mensaje */
+#chat-form button {
+  border-radius: 20px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  margin-left: 0.5rem;
+  transition: background-color 0.3s ease;
+  font-size: 1rem;
+}
+
+#chat-form button:hover {
+  background-color: #43a047;
+}
+
+/* Scroll personalizado */
+.chat-sidebar,
+.chat-box {
+  scrollbar-width: thin;
+  scrollbar-color: #888 transparent;
+}
+
+.chat-sidebar::-webkit-scrollbar,
+.chat-box::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-sidebar::-webkit-scrollbar-thumb,
+.chat-box::-webkit-scrollbar-thumb {
+  background-color: #888;
+  border-radius: 4px;
+}
+/* ==============================
+   Drawer móvil + overlay (mobile-first)
+   Añadir al final de asistente_virtual_modern.css
+   ============================== */
+
+/* overlay escondido por defecto (se crea en HTML o por JS) */
+.main-overlay {
+  display: none;
+}
+
+/* Drawer behavior para móviles */
+@media (max-width: 767px) {
+  /* Sitúa la sidebar fuera de pantalla por defecto */
+  .chat-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 80%;
+    max-width: 380px;
+    transform: translateX(-110%); /* fuera de pantalla */
+    z-index: 1200;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    transition: transform 0.28s cubic-bezier(.2,.9,.2,1);
+    /* Mantener scroll interno */
+    overflow-y: auto;
+  }
+
+  /* Cuando está abierto */
+  .chat-sidebar.open {
+    transform: translateX(0);
+  }
+
+  /* Asegura que el antiguo .closed no produzca conflicto */
+  .chat-sidebar.closed {
+    transform: translateX(-110%);
+  }
+
+  /* Muestra overlay cuando clase .show */
+  .main-overlay.show {
+    display: block;
+    position: fixed;
+    inset: 0; /* top:0; right:0; bottom:0; left:0; */
+    background: rgba(0,0,0,0.4);
+    z-index: 1100;
+  }
+
+
+
+  /* Formularios y botones ocupen todo el ancho en móvil */
+  #chat-form {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  #user-input,
+  #chat-form button {
+    width: 100%;
+    font-size: 1rem;
+  }
+}

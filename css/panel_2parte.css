@@ -1,0 +1,168 @@
+.documentos-table .acciones-btn {
+    padding: 8px 12px;
+    font-size: 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: white;
+    margin-right: 5px; /* Espacio entre botones */
+}
+
+.documentos-table .btn-editar {
+    background-color: #3498db;
+}
+
+.documentos-table .btn-editar:hover {
+    background-color: #2980b9;
+}
+
+.documentos-table .btn-eliminar {
+    background-color: #e74c3c;
+}
+
+.documentos-table .btn-eliminar:hover {
+    background-color: #c0392b;
+}
+
+.documentos-table .url-cell {
+    word-break: break-all; /* Rompe la URL para que no desborde */
+    max-width: 200px; /* Limita el ancho de la celda de URL */
+}
+
+/* panel_admin.css (continuation) */
+
+/* Estilos para el Modal */
+.modal {
+    display: none; /* Oculto por defecto */
+    position: fixed; /* Posición fija para cubrir toda la ventana */
+    z-index: 1000; /* Asegura que esté por encima de otros elementos */
+    left: 0;
+    top: 0;
+    width: 100%; /* Ancho completo */
+    height: 100%; /* Alto completo */
+    overflow: auto; /* Habilitar scroll si el contenido es demasiado grande */
+    background-color: rgba(0,0,0,0.6); /* Fondo semi-transparente oscuro */
+    padding-top: 60px; /* Espacio para que el modal no toque la parte superior */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto; /* 5% desde la parte superior y centrado horizontalmente */
+    padding: 30px;
+    border: 1px solid #888;
+    border-radius: 10px;
+    width: 80%; /* Ancho del modal */
+    max-width: 500px; /* Ancho máximo para el modal */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    animation-name: animatetop;
+    animation-duration: 0.4s;
+}
+
+/* Animación de entrada del modal */
+@keyframes animatetop {
+    from {top: -300px; opacity: 0}
+    to {top: 0; opacity: 1}
+}
+
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Estilos específicos para el formulario dentro del modal */
+.modal-content h3 {
+    text-align: center;
+    color: #27ae60;
+    margin-bottom: 25px;
+}
+
+.modal-content label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+.modal-content input[type="text"],
+.modal-content input[type="url"],
+.modal-content textarea { /* Aunque no hay textarea en el modal de edición, por si acaso */
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.modal-content button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #27ae60; /* Color para el botón de guardar */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+}
+
+.modal-content button[type="submit"]:hover {
+    background-color: #229954;
+}
+
+/* Estilos para el modal de confirmación de eliminación */
+.modal-confirm .modal-content {
+    max-width: 400px;
+    text-align: center;
+}
+
+.modal-confirm .button-group {
+    margin-top: 20px;
+}
+
+.modal-confirm .button-group .btn {
+    width: auto;
+    padding: 10px 20px;
+    margin: 0 10px;
+    font-size: 16px;
+}
+
+.modal-confirm .btn-confirmar {
+    background-color: #e74c3c; /* Rojo para eliminar */
+}
+
+.modal-confirm .btn-confirmar:hover {
+    background-color: #c0392b;
+}
+
+.modal-confirm .btn-cancelar {
+    background-color: #95a5a6; /* Gris para cancelar */
+}
+
+.modal-confirm .btn-cancelar:hover {
+    background-color: #7f8c8d;
+}
+
+.contenedor-scroll {
+    max-height: 400px; /* Puedes ajustar la altura según tu preferencia */
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}

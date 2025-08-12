@@ -1,0 +1,345 @@
+/* General Body and Main Container Styling */
+body {
+    background: url('../img/imagen.webp') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5; /* Light gray background for a modern feel */
+    margin: 0;
+    padding: 0;
+    color: #333; /* Darker text for readability */
+    line-height: 1.6;
+}
+
+header {
+    background-color: rgba(44, 62, 80, 0.8); /* azul oscuro con transparencia */
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.2em; /* Slightly larger heading */
+    letter-spacing: 1px; /* A bit of spacing for style */
+}
+
+main {
+    max-width: 1000px; /* Constrain content width for better readability */
+    margin: 30px auto; /* Center the main content area with vertical spacing */
+    padding: 25px;
+    background-color: #ffffff; /* Clean white background for content cards */
+    border-radius: 10px; /* Smooth rounded corners */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08); /* More pronounced shadow for main container */
+}
+
+/* Panel Card Styling */
+.panel-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0; /* Light border for separation */
+    border-radius: 8px; /* Consistent rounded corners */
+    padding: 25px;
+    margin-bottom: 25px; /* Space between cards */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Soft shadow for individual cards */
+    transition: transform 0.2s ease-in-out; /* Smooth hover effect */
+}
+
+.panel-card:hover {
+    transform: translateY(-3px); /* Lifts the card slightly on hover */
+}
+
+.panel-card h2 {
+    color: #4a69bd; /* Matching header blue for section titles */
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+    border-bottom: 2px solid #e0e0e0; /* Separator line under title */
+    padding-bottom: 10px;
+}
+
+/* Back Button Styling */
+.btn-back {
+    display: inline-block; /* Allows padding and margin */
+    background-color: #6c757d; /* Muted gray for a secondary action */
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px; /* Slightly rounded */
+    text-decoration: none; /* Remove underline */
+    font-weight: bold;
+    margin-bottom: 25px; /* Space below the button */
+    transition: background-color 0.3s ease; /* Smooth hover effect */
+}
+
+.btn-back:hover {
+    background-color: #5a6268; /* Darker gray on hover */
+}
+
+/* Form Section Styling (Agregar Nueva Respuesta) */
+.form-section form {
+    display: flex;
+    flex-direction: column; /* Stack elements vertically */
+    gap: 18px; /* Consistent spacing between form fields */
+}
+
+.form-group {
+    margin-bottom: 5px; /* Fine-tune spacing */
+}
+
+.form-group label {
+    display: block; /* Make label take full width and stack above input */
+    font-weight: bold;
+    margin-bottom: 8px; /* Space between label and input */
+    color: #555;
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+    width: 100%; /* Take full width of parent */
+    padding: 12px;
+    border: 1px solid #ccc; /* Light gray border */
+    border-radius: 6px; /* Smooth corners for inputs */
+    font-size: 1em;
+    box-sizing: border-box; /* Crucial: padding and border are included in the element's total width and height */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Smooth transition for focus */
+}
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+    border-color: #4a69bd; /* Highlight border on focus */
+    box-shadow: 0 0 8px rgba(74, 105, 189, 0.2); /* Soft glow on focus */
+    outline: none; /* Remove default outline */
+}
+
+.form-group textarea {
+    resize: vertical; /* Allow resizing only vertically */
+    min-height: 80px; /* Minimum height for text area */
+}
+
+/* Submit Button Styling */
+.btn-submit {
+    background-color: #28a745; /* Vibrant green for primary action (Add) */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px; /* Smooth corners */
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Hover effects */
+    align-self: flex-start; /* Aligns the button to the left within the flex container */
+    margin-top: 10px; /* Space above the button */
+    font-weight: bold;
+    letter-spacing: 0.5px; /* Slight letter spacing for impact */
+}
+
+.btn-submit:hover {
+    background-color: #218838; /* Darker green on hover */
+    transform: translateY(-2px); /* Slight lift on hover */
+}
+
+/* Table Section Styling */
+.table-section {
+    margin-top: 30px; /* Space above the table section */
+}
+
+.table-responsive {
+    overflow-x: auto; /* Ensures horizontal scrolling on small screens if table is too wide */
+    border-radius: 8px; /* Apply border radius to the container */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Shadow for the table container */
+}
+
+.data-table {
+    width: 100%; /* Table takes full width of its container */
+    border-collapse: collapse; /* Remove space between table cells */
+    margin-top: 0; /* Already spaced by parent section margin-top */
+    background-color: #fff; /* White background for table rows */
+    /* Removed redundant box-shadow and border-radius here as it's now on .table-responsive */
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px 15px; /* Ample padding for readability */
+    text-align: left; /* Align text to the left */
+    border-bottom: 1px solid #eee; /* Light separator line for rows */
+}
+
+.data-table th {
+    background-color: #f8f9fa; /* Light gray background for table headers */
+    color: #666; /* Darker gray for header text */
+    font-weight: bold;
+    text-transform: uppercase; /* Uppercase for headers */
+    font-size: 0.9em; /* Slightly smaller font for headers */
+    letter-spacing: 0.5px; /* Slight letter spacing */
+}
+
+.data-table tbody tr:nth-child(even) {
+    background-color: #fdfdfd; /* Very light background for even rows to create stripe effect */
+}
+
+.data-table tbody tr:hover {
+    background-color: #f1f1f1; /* Subtle highlight on row hover */
+}
+
+/* Delete Button Styling in Table (for direct deletion, if still used) */
+.btn-delete {
+    display: inline-block;
+    background-color: #dc3545; /* Red for destructive action (Delete) */
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px; /* Slightly rounded */
+    text-decoration: none;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease; /* Smooth hover */
+}
+
+.btn-delete:hover {
+    background-color: #c82333; /* Darker red on hover */
+}
+
+/* No Data Message Styling */
+.no-data-message {
+    text-align: center;
+    color: #777;
+    padding: 10px;
+    font-style: italic;
+    background-color: #fdfdfd;
+    border-radius: 8px;
+    border: 1px dashed #e0e0e0; /* Dashed border for a friendly empty state */
+    margin-top: 20px;
+}
+
+/* --- Estilos para los Modales (Ventanas Emergentes) --- */
+
+/* Fondo del modal (oscurece el contenido de atrás) */
+.modal {
+    display: none; /* Oculto por defecto, el JS lo cambiará a 'flex' para mostrarlo */
+    position: fixed; /* Fijo en la ventana del navegador */
+    z-index: 1000; /* Asegura que el modal esté por encima de otros elementos */
+    left: 0;
+    top: 0;
+    width: 100%; /* Cubre todo el ancho */
+    height: 100%; /* Cubre todo el alto */
+    overflow: auto; /* Permite desplazamiento si el contenido del modal es muy largo */
+    background-color: rgba(0,0,0,0.6); /* Fondo semi-transparente oscuro */
+    /* Usamos flexbox para centrar el contenido del modal fácilmente */
+    align-items: center; /* Centrar verticalmente el contenido del modal */
+    justify-content: center; /* Centrar horizontalmente el contenido del modal */
+}
+
+/* Contenido del modal (la caja blanca que aparece) */
+.modal-content {
+    background-color: #fefefe; /* Fondo blanco */
+    padding: 30px;
+    border: 1px solid #888;
+    width: 90%; /* Ocupa el 90% del ancho del padre */
+    max-width: 500px; /* Pero no más de 500px para que no sea demasiado grande en pantallas amplias */
+    border-radius: 10px; /* Esquinas redondeadas */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3); /* Sombra para darle profundidad */
+    position: relative; /* Necesario para posicionar el botón de cerrar absolutamente */
+    animation: fadeIn 0.3s ease-out; /* Animación suave al aparecer */
+}
+
+/* Animación para que el modal aparezca suavemente */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); } /* Empieza invisible y un poco arriba */
+    to { opacity: 1; transform: translateY(0); } /* Termina visible en su posición */
+}
+
+/* Estilo para los títulos dentro del modal */
+.modal-content h2 {
+    color: #4a69bd; /* Color azul para los títulos */
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e0e0e0; /* Línea separadora bajo el título */
+    padding-bottom: 10px;
+    font-size: 1.6em;
+}
+
+/* Botón de cerrar (la 'x') */
+.close-button {
+    color: #aaa; /* Color gris claro */
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute; /* Posicionamiento absoluto respecto a .modal-content */
+    top: 10px;
+    right: 15px;
+    cursor: pointer; /* Cambia el cursor a una mano */
+    transition: color 0.3s ease; /* Transición suave de color al pasar el ratón */
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #333; /* Color más oscuro al pasar el ratón o enfocar */
+    text-decoration: none; /* Asegura que no tenga subrayado */
+}
+
+/* Contenedor para los botones de acción dentro de los modales (Cancelar, Eliminar) */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end; /* Alinea los botones a la derecha */
+    gap: 10px; /* Espacio entre los botones */
+    margin-top: 20px; /* Espacio arriba del contenedor de botones */
+}
+
+/* Estilo para el botón "Cancelar" en los modales */
+.modal-actions .btn-cancel {
+    background-color: #6c757d; /* Gris para el botón de cancelar */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.modal-actions .btn-cancel:hover {
+    background-color: #5a6268; /* Gris más oscuro al pasar el ratón */
+}
+
+/* Estilos para el botón "Editar" en la tabla */
+.data-table .btn-edit {
+    background-color: #007bff; /* Azul vibrante para editar */
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+    margin-right: 10px; /* Espacio entre Editar y Eliminar: AJUSTADO */
+}
+
+.data-table .btn-edit:hover {
+    background-color: #0056b3; /* Azul más oscuro al pasar el ratón */
+}
+
+/* Estilos para el botón que dispara el modal de eliminación en la tabla */
+.data-table .btn-delete-trigger {
+    background-color: #dc3545; /* Rojo para la acción de eliminar */
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+    
+}
+
+.data-table .btn-delete-trigger:hover {
+    background-color: #c82333; /* Rojo más oscuro al pasar el ratón */
+}
+
+/* Sobrescribe el estilo general del botón submit para el modal de edición */
+.modal-content .btn-submit {
+    align-self: flex-end; /* Alinea el botón "Guardar Cambios" a la derecha dentro del modal */
+    /* Puedes ajustar otros estilos si quieres que sea diferente al botón "Agregar Respuesta" principal */
+}
+.contenedor-scroll {
+  max-height: 300px; /* Ajusta a lo que prefieras */
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: #fff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  padding: 10px;
+}

@@ -1,0 +1,341 @@
+/* Estilos generales */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+/* Encabezado del chat */
+.chat-header {
+  
+  color: #ecf0f1;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  box-sizing: border-box;
+}
+
+.toggle-sidebar-btn {
+  background: none;
+  border: none;
+  color: #ecf0f1;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Contenedor principal */
+.chat-container {
+  display: flex;
+  height: calc(100vh - 64px);
+}
+
+/* Barra lateral */
+.chat-sidebar {
+  width: 250px;
+  background-color: #34495e;
+  color: #ecf0f1;
+  padding: 1rem;
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+}
+
+.chat-sidebar.closed {
+  transform: translateX(-100%);
+  position: absolute;
+  z-index: 1000;
+  height: calc(100vh - 64px);
+}
+
+.chat-sidebar button {
+  width: 100%;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  background-color: #1abc9c;
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.chat-sidebar button:hover {
+  background-color: #16a085;
+}
+
+.chat-historial h4 {
+  margin-top: 1rem;
+  border-bottom: 1px solid #7f8c8d;
+  padding-bottom: 0.5rem;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: #bdc3c7;
+}
+
+.chat-item {
+  background-color: #2c3e50;
+  padding: 0.5rem;
+  margin: 0.5rem 0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #ecf0f1;
+}
+
+.chat-item span {
+  flex-grow: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block;
+  max-width: 180px; /* ajusta según tu diseño */
+}
+
+.chat-item button {
+  background: none;
+  border: none;
+  color: #bdc3c7;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+.chat-item button:hover {
+  color: #1abc9c;
+}
+
+.chat-item:hover {
+  background-color: #1abc9c;
+  color: white;
+}
+
+/* Área principal */
+.chat-main {
+  /* background: url('../img/logo_unesum.png') no-repeat center center fixed; <-- ELIMINAR O COMENTAR */
+  /* background-size: 250px 300px; <-- ELIMINAR O COMENTAR */
+  position: relative; /* ¡MUY IMPORTANTE! Para que .background-logo se posicione correctamente dentro de él */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.background-logo {
+    position: absolute; /* Posiciona el logo de forma absoluta dentro de .chat-main */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('../img/logo_unesum.png') no-repeat center center;
+    background-size: 250px 300px; /* O 'contain', 'auto 300px', etc., según prefieras */
+    opacity: 0.1; /* AJUSTA ESTE VALOR para la intensidad de la marca de agua */
+    z-index: 0; /* Asegura que esté detrás de todo el contenido del chat */
+    pointer-events: none; /* Permite que el ratón haga clic a través de esta capa */
+}
+
+/* Caja de mensajes */
+.chat-box {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  position: relative; /* Asegura que este elemento sea un contexto de apilamiento */
+  z-index: 1; /* Coloca el chat-box por encima del background-logo */
+
+  
+}
+
+/* Mensajes */
+.chat {
+  display: flex;
+  margin-bottom: 1rem;
+  align-items: flex-end;
+}
+
+/* Usuario */
+.chat.user {
+  justify-content: flex-end;
+}
+
+.chat.user span {
+  background-color: #d1ecf1;
+  color: #0c5460;
+  padding: 0.75rem;
+  border-radius: 8px;
+  max-width: 70%;
+  word-wrap: break-word;
+}
+
+/* Asistente */
+.chat.response {
+  justify-content: flex-start;
+}
+
+.chat.response span {
+  background-color: #ecf0f1;
+  color: #2c3e50;
+  padding: 0.75rem;
+  border-radius: 8px;
+  max-width: 70%;
+  word-wrap: break-word;
+}
+
+/* Avatares */
+.chat .chat-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin: 0 0.5rem;
+  box-shadow: 0 0 4px rgba(0,0,0,0.3);
+}
+
+/* Formulario de mensaje */
+#chat-form {
+  display: flex;
+  border-top: 1px solid #bdc3c7;
+  padding-top: 1rem;
+  position: relative; /* Asegura que este elemento sea un contexto de apilamiento */
+  z-index: 1; /* Coloca el formulario por encima del background-logo */
+
+}
+
+#user-input {
+  flex: 1;
+  padding: 0.75rem;
+  border: 1px solid #bdc3c7;
+  border-radius: 20px;
+  font-size: 1rem;
+  outline: none;
+}
+
+#chat-form button {
+  padding: 0.75rem 1.5rem;
+  margin-left: 0.5rem;
+  background-color: #1abc9c;
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 20px;
+  transition: background-color 0.3s ease;
+}
+
+#chat-form button:hover {
+  background-color: #16a085;
+}
+
+/* Notificaciones */
+.custom-notification {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #323232;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 1000;
+  font-size: 14px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.custom-notification.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.custom-notification.success {
+  background-color: #28a745;
+}
+
+.custom-notification.error {
+  background-color: #dc3545;
+}
+
+.custom-notification.info {
+  background-color: #007bff;
+}
+
+/* Scroll limpio */
+.chat-sidebar,
+.chat-box {
+  scrollbar-width: thin;
+  scrollbar-color: #888 transparent;
+}
+
+.chat-sidebar::-webkit-scrollbar,
+.chat-box::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-sidebar::-webkit-scrollbar-thumb,
+.chat-box::-webkit-scrollbar-thumb {
+  background-color: #888;
+  border-radius: 4px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .chat-container {
+    flex-direction: column;
+  }
+
+  .chat-sidebar {
+    position: absolute;
+    z-index: 1000;
+    height: calc(100vh - 64px);
+    transform: translateX(-100%);
+  }
+
+  .chat-sidebar.open {
+    transform: translateX(0);
+  }
+
+  #chat-form {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  #user-input,
+  #chat-form button {
+    width: 100%;
+    font-size: 1rem;
+  }
+}
+
+/* Notificación centrada */
+.notification {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #1abc9c;
+  color: #fff;
+  padding: 1rem 2rem;
+  border-radius: 5px;
+  font-size: 1rem;
+  z-index: 2000;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.notification.show {
+  opacity: 1;
+}
+
+.notification.hidden {
+  display: none;
+}
+
+
